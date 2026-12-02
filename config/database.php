@@ -1,0 +1,269 @@
+<?php
+
+use Illuminate\Support\Str;
+use Pdo\Mysql;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Database Connection Name
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify which of the database connections below you wish
+    | to use as your default connection for database operations. This is
+    | the connection which will be utilized unless another connection
+    | is explicitly specified when you execute a query / statement.
+    |
+    */
+
+    'default' => env('DB_CONNECTION', 'sqlite'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Database Connections
+    |--------------------------------------------------------------------------
+    |
+    | Below are all of the database connections defined for your application.
+    | An example configuration is provided for each database system which
+    | is supported by Laravel. You're free to add / remove connections.
+    |
+    */
+
+    'connections' => [
+
+        'sqlite' => [
+            'driver' => 'sqlite',
+            'url' => env('DB_URL'),
+            'database' => env('DB_DATABASE', database_path('database.sqlite')),
+            'prefix' => '',
+            'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
+            'busy_timeout' => null,
+            'journal_mode' => null,
+            'synchronous' => null,
+            'transaction_mode' => 'DEFERRED',
+        ],
+
+        'mysql' => [
+            'driver' => 'mysql',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'ainedu' => [
+            'driver' => 'mysql',
+            'url' => env('DB_AINEDU_URL'),
+            'host' => env('DB_AINEDU_HOST', '127.0.0.1'),
+            'port' => env('DB_AINEDU_PORT', '3306'),
+            'database' => env('DB_AINEDU_DATABASE', 'ainedu_db'),
+            'username' => env('DB_AINEDU_USERNAME', 'root'),
+            'password' => env('DB_AINEDU_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => 'wp_',
+            'prefix_indexes' => true,
+            'strict' => false,
+            'engine' => null,
+        ],
+
+
+        'mariadb' => [
+            'driver' => 'mariadb',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'pgsql' => [
+            'driver' => 'pgsql',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '5432'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => env('DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
+        ],
+
+        'sqlsrv' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DB_MAIN_URL'),
+            'host' => env('DB_MAIN_HOST', env('APP_ENV') === 'production' ? '194.100.1.249' : 'sdm17'),
+            'port' => env('DB_MAIN_PORT', '1433'),
+            'database' => env('DB_MAIN_DATABASE', env('APP_ENV') === 'production' ? 'AINData' : 'PQData'),
+            'username' => env('DB_MAIN_USERNAME', 'sa'),
+            'password' => env('DB_MAIN_PASSWORD'),
+            'charset' => env('DB_MAIN_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('DB_MAIN_ENCRYPT', 'no'),
+            'trust_server_certificate' => env('DB_MAIN_TRUST_SERVER_CERTIFICATE', true),
+            'timeout' => (int)env('DB_MAIN_TIMEOUT', 3),
+            'login_timeout' => (int)env('DB_MAIN_LOGIN_TIMEOUT', 3),
+        ],
+
+        'legacy_sqlsrv' => [
+            'driver' => 'sqlsrv',
+            'host' => env('LEGACY_SQLSRV_HOST', env('APP_ENV') === 'production' ? '194.100.1.249' : 'sdm17'),
+            'port' => env('LEGACY_SQLSRV_PORT', '1433'),
+            'database' => env('LEGACY_SQLSRV_DATABASE', env('APP_ENV') === 'production' ? 'AINData' : 'PQData'),
+            'username' => env('LEGACY_SQLSRV_USERNAME', 'sa'),
+            'password' => env('LEGACY_SQLSRV_PASSWORD'),
+            'charset' => env('LEGACY_SQLSRV_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('LEGACY_SQLSRV_ENCRYPT', 'no'),
+            'trust_server_certificate' => env('LEGACY_SQLSRV_TRUST_SERVER_CERTIFICATE', false),
+            'timeout' => (int)env('DB_MAIN_TIMEOUT', 3),
+            'login_timeout' => (int)env('DB_MAIN_LOGIN_TIMEOUT', 3),
+            'options' => [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            ],
+        ],
+
+        'sqlsrv_pq' => [
+            'driver' => 'sqlsrv',
+            'host' => env('DB_PQ_HOST', '194.100.1.222'),
+            'port' => env('DB_PQ_PORT', '1433'),
+            'database' => env('DB_PQ_DATABASE', 'PQData'),
+            'username' => env('DB_PQ_USERNAME', 'sa'),
+            'password' => env('DB_PQ_PASSWORD'),
+            'charset' => env('DB_PQ_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('DB_PQ_ENCRYPT', 'no'),
+            'trust_server_certificate' => env('DB_PQ_TRUST_SERVER_CERTIFICATE', true),
+            'timeout' => 10,
+            'login_timeout' => 2,
+        ],
+
+        'sqlsrv_aindata' => [
+            'driver' => 'sqlsrv',
+            'host' => env('DB_AINData_HOST', '194.100.1.222'),
+            'port' => env('DB_AINData_PORT', '1433'),
+            'database' => 'AINData',
+            'username' => env('DB_AINData_USERNAME', 'sa'),
+            'password' => env('DB_AINData_PASSWORD'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => 'no',
+            'trust_server_certificate' => true,
+            'timeout' => 10,
+            'login_timeout' => 2,
+        ],
+
+        'sqlsrv_source' => [
+            'driver' => 'sqlsrv',
+            'host' => env('DB_SOURCE_HOST'),
+            'port' => env('DB_SOURCE_PORT', '1433'),
+            'database' => env('DB_SOURCE_DATABASE'),
+            'username' => env('DB_SOURCE_USERNAME'),
+            'password' => env('DB_SOURCE_PASSWORD'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => 'yes',
+            'trust_server_certificate' => true,
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Migration Repository Table
+    |--------------------------------------------------------------------------
+    |
+    | This table keeps track of all the migrations that have already run for
+    | your application. Using this information, we can determine which of
+    | the migrations on disk haven't actually been run on the database.
+    |
+    */
+
+    'migrations' => [
+        'table' => 'migrations',
+        'update_date_on_publish' => true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Redis Databases
+    |--------------------------------------------------------------------------
+    |
+    | Redis is an open source, fast, and advanced key-value store that also
+    | provides a richer body of commands than a typical key-value system
+    | such as Memcached. You may define your connection settings here.
+    |
+    */
+
+    'redis' => [
+
+        'client' => env('REDIS_CLIENT', 'phpredis'),
+
+        'options' => [
+            'cluster' => env('REDIS_CLUSTER', 'redis'),
+            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
+            'persistent' => env('REDIS_PERSISTENT', false),
+        ],
+
+        'default' => [
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'username' => env('REDIS_USERNAME'),
+            'password' => env('REDIS_PASSWORD'),
+            'port' => env('REDIS_PORT', '6379'),
+            'database' => env('REDIS_DB', '0'),
+            'max_retries' => env('REDIS_MAX_RETRIES', 3),
+            'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
+            'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
+            'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
+        ],
+
+        'cache' => [
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'username' => env('REDIS_USERNAME'),
+            'password' => env('REDIS_PASSWORD'),
+            'port' => env('REDIS_PORT', '6379'),
+            'database' => env('REDIS_CACHE_DB', '1'),
+            'max_retries' => env('REDIS_MAX_RETRIES', 3),
+            'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
+            'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
+            'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
+        ],
+
+    ],
+
+];

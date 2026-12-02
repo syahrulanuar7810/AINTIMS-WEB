@@ -1,0 +1,24 @@
+graph TD
+    Start((User Login)) --> Auth{Auth SY_0050}
+    Auth -->|Fail| Start
+    Auth -->|Success| Dash{Access Level?}
+
+    Dash -->|Level 04/03| HG11[Admin Dashboard HG11]
+    Dash -->|Level 02/01/05| HG12[Personal Dashboard HG12]
+
+    HG11 --> HG13[Add New Training HG13]
+    HG13 --> HG14A[Attendance Entry HG14]
+    HG14A --> HG14B[Participant Verification HG14]
+    HG14B --> HG15[TEE Evaluation HG15]
+    HG15 --> HG16[Final TEE Verification HG16]
+    HG16 --> HG17[Training Repository HG17]
+
+    HG12 --> HG15
+    HG14B -->|All Verified?| HG15
+    HG16 -->|Closed?| HG17
+
+    style HG11 fill:#f1f5f9,stroke:#3b82f6,stroke-width:2px
+    style HG12 fill:#f1f5f9,stroke:#3b82f6,stroke-width:2px
+    style HG13 fill:#0a0c12,stroke:#ff9f43,stroke-width:2px,color:#fff
+    style HG16 fill:#0a0c12,stroke:#ff9f43,stroke-width:2px,color:#fff
+    style HG17 fill:#f1f5f9,stroke:#28a745,stroke-width:2px
